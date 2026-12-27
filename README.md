@@ -8,11 +8,13 @@ Aplikasi Streamlit dengan CNN (TensorFlow/Keras) untuk mengelompokkan citra CT s
 
 | Kelas | Precision | Recall | Jumlah |
 |---|---|---|---|
-| Benign | 27% | 100% | 16 |
-| Malignant | 91% | 99% | 82 |
-| Normal | 100% | 18% | 61 |
+| Benign | 59% | 81% | 16 |
+| Malignant | 100% | 98% | 82 |
+| Normal | 91% | 85% | 61 |
 
-Akurasi: **67,92%** (target awal 95% belum tercapai). Sebagian besar citra Normal (42 dari 61) diprediksi sebagai Benign.
+Akurasi: **91,19%** dengan transfer learning EfficientNetB0 (CNN awal: 67,92%).
+
+Dataset berisi beberapa irisan CT dari pasien yang sama, dan irisan itu bisa tersebar di data latih dan data uji. Akurasi pada pasien baru cenderung lebih rendah dari angka di atas.
 
 ## Menjalankan secara lokal
 
@@ -30,15 +32,11 @@ streamlit run app.py
 3. Di **Advanced settings**, pilih Python **3.12**.
 4. Klik **Deploy**.
 
-## Melatih dan menguji ulang
+## Melatih ulang
 
-```bash
-pip install -r requirements.txt scikit-learn kagglehub
-python train.py     # menimpa model/model_terbaik.keras
-python evaluate.py  # memperbarui model/metrik.json
-```
+Buka [perbaikan_colab.ipynb di Colab](https://colab.research.google.com/github/chise-git/prediksi-cancer-paru/blob/main/perbaikan_colab.ipynb), pilih GPU T4, lalu **Run all**. Salin `model_terbaik.keras` dan `metrik.json` hasilnya ke folder `model/`.
 
-Model yang disertakan di repo ini dilatih di Google Colab. Hasil latih ulang bisa berbeda.
+`train.py` berisi CNN awal dan disimpan sebagai pembanding.
 
 ## Data
 

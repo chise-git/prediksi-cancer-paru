@@ -1,4 +1,4 @@
-"""Melatih CNN kanker paru. Kode mengikuti notebook Colab, tanpa sel visualisasi."""
+"""CNN awal dari notebook Colab (akurasi test 67,92%). Aplikasi memakai model dari perbaikan_colab.py."""
 import hashlib
 import json
 from pathlib import Path
@@ -118,7 +118,7 @@ class StopTarget(keras.callbacks.Callback):
 
 def main():
     FOLDER_MODEL.mkdir(exist_ok=True)
-    berkas_model = FOLDER_MODEL / "model_terbaik.keras"
+    berkas_model = FOLDER_MODEL / "model_cnn_awal.keras"
 
     df = muat_data()
     train_df, sisa = train_test_split(df, test_size=0.30, stratify=df["label"], random_state=SEED)
@@ -157,7 +157,7 @@ def main():
                                          zero_division=0, output_dict=True),
         "confusion_matrix": confusion_matrix(y_true, y_pred, labels=[0, 1, 2]).tolist(),
     }
-    (FOLDER_MODEL / "metrik.json").write_text(json.dumps(metrik, indent=2), encoding="utf-8")
+    (FOLDER_MODEL / "metrik_cnn_awal.json").write_text(json.dumps(metrik, indent=2), encoding="utf-8")
     print(classification_report(y_true, y_pred, labels=[0, 1, 2], target_names=KELAS,
                                 zero_division=0))
     print("Confusion matrix:", metrik["confusion_matrix"])
