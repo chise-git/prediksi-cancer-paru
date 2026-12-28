@@ -1,3 +1,6 @@
+# Uji Coba
+https://prediksi-cancer-paru-yes4noy2c2jswyexw727j7.streamlit.app/
+
 # Klasifikasi CT Scan Paru
 
 Aplikasi Streamlit dengan CNN (TensorFlow/Keras) untuk mengelompokkan citra CT scan paru menjadi **Benign**, **Malignant**, atau **Normal**.
